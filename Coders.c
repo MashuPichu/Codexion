@@ -5,10 +5,15 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: klucchin <klucchin@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/05/19 17:13:37 by klucchin          #+#    #+#             */
-/*   Updated: 2026/05/19 18:07:29 by klucchin         ###   ########.fr       */
+/*   Created: 2026/05/21 18:13:25 by klucchin          #+#    #+#             */
+/*   Updated: 2026/05/21 21:48:04 by klucchin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Codexion.h"
 
+void *msg(void)
+{
+    printf("Hello World");
+    return NULL;
+}
