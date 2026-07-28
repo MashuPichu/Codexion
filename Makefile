@@ -1,22 +1,36 @@
-CC = cc
-CFLAGS = -Wall -Wextra -Werror -pthread
-NAME = Codexion
+NAME		= codexion
+CC			= cc
+CFLAGS		= -Wall -Wextra -Werror -pthread
+INCLUDES	= -I.
 
-SRCS = Codexion.c \
-	Coders.c
+SRC_DIR		= .
+OBJ_DIR		= obj
 
-OBJS = $(SRCS:.c=.o)
+SRCS		= Codexion.c \
+			  parsing.c \
+			  init.c \
+			  Coders.c \
+			  dongle.c \
+			  monitor.c \
+			  heap.c \
+			  log.c \
+			  time.c
+
+OBJS		= $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+$(OBJ_DIR):
+	mkdir -p $(OBJ_DIR)
 
 clean:
-	rm -f $(OBJS)
+	rm -rf $(OBJ_DIR)
 
 fclean: clean
 	rm -f $(NAME)
